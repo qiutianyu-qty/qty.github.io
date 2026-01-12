@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苗族蜡染 - 千年非遗 指尖传承</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        :root {
+            --primary: #1a5f7a; /* 苗族蓝 */
+            --secondary: #f8f9fa; /* 米白 */
+            --accent: #c73e1d; /* 苗族红 */
+            --dark: #2d3047;
+            --light: #f8f9fa;
+            --correct: #28a745;
+            --wrong: #dc3545;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--secondary);
+            
+        }
+
+        /* 导航栏 */
+        nav {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* 标题样式 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        /* 英雄区 */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(26, 95, 122, 0.7), rgba(26, 95, 122, 0.7)), 
+                        url('https://images.unsplash.com/photo-1598257006626-46e315318e50?q=80&w=1935&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #a53017;
+            transform: translateY(-3px);
+        }
+
+        /* 简介部分 */
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .intro-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .intro-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* 工艺部分 */
+        .crafts {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .craft-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            background-color: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+
+        /* 作品展示 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 1rem;
+            background-color: white;
+            text-align: center;
+        }
+
+        /* 答题模块 */
+        .quiz-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .score-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .question-card {
+            background-color: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .option.correct {
+            background-color: var(--correct);
+            border-color: var(--correct);
+            color: white;
+        }
+
+        .option.wrong {
+            background-color: var(--wrong);
+            border-color: var(--wrong);
+            color: white;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .final-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .intro {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">苗族蜡染</div>
+            <ul class="nav-links">
+                <li><a href="#intro">简介</a></li>
+                <li><a href="#history">历史</a></li>
+                <li><a href="#craft">工艺</a></li>
+                <li><a href="#gallery">作品</a></li>
+                <li><a href="#quiz">答题互动</a></li>
+            </ul>
+        </div>
+       
+        
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>苗族蜡染 · 千年非遗</h1>
+            <p>探索东方染缬艺术的瑰宝，感受指尖上的苗族智慧与文化传承</p>
+            <a href="#quiz" class="btn">开始答题挑战</a>
+        </div>
+    </section>
+
+    <!-- 简介部分 -->
+    <section id="intro" class="container">
+        <h2 class="section-title">苗族蜡染简介</h2>
+        <div class="intro">
+            <img src="页面素材/main1.jpg" alt="苗族蜡染" class="intro-img">
+            <div class="intro-text">
+                <p>苗族蜡染，古称"蜡缬"，是苗族民间传统印染工艺，也是国家级非物质文化遗产之一。主要流传于贵州黔东南、黔南等苗族聚居区。</p>
+                <p>苗族蜡染以蓝白二色为主调，兼用彩色点染，图案多取材于自然万物，如花鸟鱼虫、几何纹样、神话传说等，具有鲜明的民族特色和艺术价值。</p>
+                <p>蜡染不仅是苗族人民日常生活的实用品，更是承载民族文化、历史记忆和审美情趣的艺术载体，每一件蜡染作品都蕴含着苗族人民的智慧和情感。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史部分 -->
+    <section id="history" class="container" style="background-color: white; border-radius: 10px; padding: 3rem;">
+        <h2 class="section-title">苗族蜡染的历史</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">苗族蜡染的历史可以追溯到秦汉时期，距今已有两千多年的历史。唐代是蜡染艺术的鼎盛时期，不仅在民间广泛流传，还成为宫廷贡品。</p>
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">明清时期，苗族蜡染工艺日趋成熟，形成了独特的民族风格。近代以来，虽然受到现代印染技术的冲击，但苗族蜡染依然保持着强大的生命力，成为苗族文化的重要标识。</p>
+            <p style="font-size: 1.1rem;">如今，苗族蜡染已走出大山，走向世界，成为中国传统文化对外交流的重要名片，也为当地苗族群众带来了增收致富的新途径。</p>
+        </div>
+    </section>
+
+    <!-- 工艺部分 -->
+    <section id="craft" class="container">
+        <h2 class="section-title">蜡染制作工艺</h2>
+        <div class="crafts">
+            <div class="craft-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>选布备料</h3>
+                    <p>选用纯棉白布，经过清洗、晾晒、平整等处理，准备蜂蜡、铜刀、蓝靛染料等工具材料。</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>熔蜡绘纹</h3>
+                    <p>将蜂蜡加热熔化，用特制的铜蜡刀蘸取蜡液，在白布上绘制各种图案纹样。</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>浸染固色</h3>
+                    <p>将绘好蜡纹的布放入蓝靛染液中浸染，根据需要的颜色深浅决定浸染次数。</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>脱蜡清洗</h3>
+                    <p>将染好的布煮沸，使蜡层融化脱落，露出蓝底白花的图案，再经过清洗、晾晒完成制作。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section id="gallery" class="container" style="background-color: white; border-radius: 10px; padding: 3rem;">
+        <h2 class="section-title">精美蜡染作品</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="页面素材/作品1.jpg" alt="蜡染作品1" class="gallery-img">
+                <div class="gallery-caption">苗族传统花鸟纹蜡染</div>
+            </div>
+            <div class="gallery-item">
+                <img src="页面素材/作品2.jpg" alt="蜡染作品2" class="gallery-img">
+                <div class="gallery-caption">几何纹样蜡染桌布</div>
+            </div>
+            <div class="gallery-item">
+                <img src="页面素材/作品3.jpg" alt="蜡染作品3" class="gallery-img">
+                <div class="gallery-caption">苗族图腾蜡染服饰</div>
+            </div>
+        </div>
+    </section>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苗族蜡染趣味问答</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2c3e6e;
+            --secondary-blue: #3a539b;
+            --wax-yellow: #f4d03f;
+            --dye-blue: #1a5276;
+            --accent-red: #c53d3d;
+            --correct-green: #27ae60;
+            --incorrect-red: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #777;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 20% 80%, rgba(244, 208, 63, 0.05) 0%, transparent 20%), 
+                              radial-gradient(circle at 80% 20%, rgba(44, 62, 110, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 头部 */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1a1a2e 100%);
+            color: white;
+            padding: 25px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--wax-yellow);
+            margin-right: 15px;
+            font-size: 2.5rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-sub {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        .header-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* 主要内容区域 */
+        main {
+            padding: 40px 0;
+        }
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 问答区域 */
+        .quiz-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            color: var(--accent-red);
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .section-title h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .quiz-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: #f0f5ff;
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+
+        .info-item i {
+            color: var(--wax-yellow);
+        }
+
+        /* 问题卡片 */
+        .question-card {
+            background-color: #f9f9f9;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-blue);
+            transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-card.active {
+            background-color: #fff8e1;
+            border-left-color: var(--wax-yellow);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-card.completed {
+            background-color: #f0fff4;
+            border-left-color: var(--correct-green);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            flex: 1;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .question-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: #e1e8ff;
+            color: var(--primary-blue);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* 选项区域 */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            padding: 18px 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary-blue);
+            background-color: #f0f5ff;
+        }
+
+        .option-item.correct {
+            border-color: var(--correct-green);
+            background-color: #e8f5e9;
+        }
+
+        .option-item.incorrect {
+            border-color: var(--incorrect-red);
+            background-color: #ffebee;
+        }
+
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .option-item.selected .option-letter {
+            background-color: var(--wax-yellow);
+            color: var(--primary-blue);
+        }
+
+        .option-item.correct .option-letter {
+            background-color: var(--correct-green);
+        }
+
+        .option-item.incorrect .option-letter {
+            background-color: var(--incorrect-red);
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        /* 图片选项 */
+        .image-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .image-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .image-option {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+
+        .image-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-option.selected {
+            border-color: var(--primary-blue);
+        }
+
+        .image-option.correct {
+            border-color: var(--correct-green);
+        }
+
+        .image-option.incorrect {
+            border-color: var(--incorrect-red);
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 问答反馈 */
+        .feedback-container {
+            padding: 20px;
+            background-color: #f0f5ff;
+            border-radius: var(--border-radius);
+            margin-top: 25px;
+            display: none;
+        }
+
+        .feedback-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .feedback-header i {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .feedback-header.correct i {
+            color: var(--correct-green);
+        }
+
+        .feedback-header.incorrect i {
+            color: var(--incorrect-red);
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .feedback-title.correct {
+            color: var(--correct-green);
+        }
+
+        .feedback-title.incorrect {
+            color: var(--incorrect-red);
+        }
+
+        .feedback-text {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        /* 问答导航 */
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 150px;
+        }
+
+        .nav-btn i {
+            font-size: 1.2rem;
+        }
+
+        .nav-btn.prev {
+            background-color: #f0f5ff;
+            color: var(--primary-blue);
+        }
+
+        .nav-btn.prev:hover {
+            background-color: #e1e8ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.next {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .nav-btn.next:hover {
+            background-color: #25355f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.submit {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .nav-btn.submit:hover {
+            background-color: #b33939;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.restart {
+            background-color: var(--wax-yellow);
+            color: var(--primary-blue);
+        }
+
+        .nav-btn.restart:hover {
+            background-color: #e0b30a;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* 进度卡片 */
+        .progress-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .progress-title {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-title i {
+            color: var(--wax-yellow);
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: var(--border-radius);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            margin-top: 5px;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        /* 成绩卡片 */
+        .score-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .score-title {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .score-circle {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+        }
+
+        .score-circle svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #eee;
+            stroke-width: 8;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: var(--wax-yellow);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            color: var(--light-text);
+        }
+
+        .score-message {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .score-description {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* 知识卡片 */
+        .knowledge-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .knowledge-title {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .knowledge-title i {
+            color: var(--accent-red);
+        }
+
+        .knowledge-content {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .knowledge-item {
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid var(--wax-yellow);
+            padding-left: 15px;
+        }
+
+        /* 结果弹窗 */
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .result-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .result-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: translateY(30px);
+            transition: transform 0.5s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-modal.show .result-content {
+            transform: translateY(0);
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            color: var(--wax-yellow);
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .result-message {
+            color: var(--light-text);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .quiz-info {
+                align-self: flex-start;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-btn {
+                min-width: 100%;
+            }
+            
+            .quiz-navigation {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .quiz-section, .progress-card, .score-card, .knowledge-card {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes celebrate {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-10px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+
+        .celebrate {
+            animation: celebrate 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="header-decoration"></div>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-feather-alt"></i>
+                <div class="logo-text">
+                    <div>苗族蜡染趣味问答</div>
+                    <div class="logo-sub">挑战你的非遗知识储备</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="container">
+        <div class="content-layout">
+            <!-- 问答区域 -->
+            <section class="quiz-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-question-circle"></i>
+                        <h2>蜡染知识挑战</h2>
+                    </div>
+                    <div class="quiz-info">
+                        <div class="info-item">
+                            <i class="fas fa-list-ol"></i>
+                            <span>问题 <span id="currentQuestionNum">1</span>/<span id="totalQuestions">10</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-star"></i>
+                            <span>得分: <span id="currentScore">0</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>用时: <span id="quizTimer">00:00</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 问题卡片区域（动态生成） -->
+                <div id="questionsContainer"></div>
+                
+                <!-- 问答导航 -->
+                <div class="quiz-navigation">
+                    <button class="nav-btn prev" id="prevQuestionBtn">
+                        <i class="fas fa-arrow-left"></i> 上一题
+                    </button>
+                    <button class="nav-btn next" id="nextQuestionBtn">
+                        下一题 <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="nav-btn submit" id="submitQuizBtn">
+                        <i class="fas fa-paper-plane"></i> 提交答案
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 侧边栏 -->
+            <div class="sidebar">
+                <!-- 进度卡片 -->
+                <div class="progress-card">
+                    <h3 class="progress-title">
+                        <i class="fas fa-chart-line"></i>
+                        答题进度
+                    </h3>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="correctCount">0</div>
+                            <div class="stat-label">答对</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="incorrectCount">0</div>
+                            <div class="stat-label">答错</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="remainingCount">10</div>
+                            <div class="stat-label">剩余</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-label">
+                            <span>完成进度</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成绩卡片 -->
+                <div class="score-card">
+                    <h3 class="score-title">当前成绩</h3>
+                    <div class="score-circle">
+                        <svg>
+                            <circle class="circle-bg" cx="75" cy="75" r="70"></circle>
+                            <circle class="circle-progress" cx="75" cy="75" r="70"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <div class="score-value" id="scorePercent">0%</div>
+                            <div class="score-label">正确率</div>
+                        </div>
+                    </div>
+                    <div class="score-message" id="scoreMessage">开始挑战吧！</div>
+                    <p class="score-description">答对一题得10分，满分100分。看看你对苗族蜡染了解多少！</p>
+                </div>
+                
+                <!-- 知识卡片 -->
+                <div class="knowledge-card">
+                    <h3 class="knowledge-title">
+                        <i class="fas fa-lightbulb"></i>
+                        蜡染小知识
+                    </h3>
+                    <div class="knowledge-content">
+                        <div class="knowledge-item">苗族蜡染已有2000多年历史，是国家级非物质文化遗产。</div>
+                        <div class="knowledge-item">蜡染的防染材料是蜂蜡，用铜制蜡刀绘制图案。</div>
+                        <div class="knowledge-item">传统染料是从蓝草中提取的蓝靛，环保无毒。</div>
+                        <div class="knowledge-item">蝴蝶纹是苗族蜡染最具代表性的纹样，象征祖先与生命。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 结果弹窗 -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2 class="result-title">挑战完成！</h2>
+            <div class="result-score" id="finalScore">0分</div>
+            <div class="result-message" id="resultMessage">你的苗族蜡染知识还有提升空间哦！</div>
+            <button class="nav-btn restart" id="restartQuizBtn">
+                <i class="fas fa-redo"></i> 重新挑战
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 问题数据 - 全部改为单选题
+        const quizData = [
+            {
+                id: 1,
+                question: "苗族蜡染中使用的防染材料是什么？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "桐油", isCorrect: false },
+                    { id: "B", text: "蜂蜡", isCorrect: true },
+                    { id: "C", text: "石灰", isCorrect: false },
+                    { id: "D", text: "胶水", isCorrect: false }
+                ],
+                explanation: "苗族蜡染使用蜂蜡作为防染材料。将蜂蜡加热熔化后，用蜡刀蘸取蜡液在布料上绘制图案，蜡液冷却后形成防染层，阻止染料渗透。",
+                difficulty: "简单"
+            },
+            {
+                id: 2,
+                question: "苗族蜡染最常使用的染料是什么？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "茜草", isCorrect: false },
+                    { id: "B", text: "蓝靛", isCorrect: true },
+                    { id: "C", text: "朱砂", isCorrect: false },
+                    { id: "D", text: "栀子", isCorrect: false }
+                ],
+                explanation: "蓝靛是苗族蜡染最常用的染料。它是从蓝草植物中提取的天然染料，能染出从浅蓝到深蓝的各种蓝色，是苗族服饰的主要颜色。",
+                difficulty: "简单"
+            },
+            {
+                id: 3,
+                question: "以下哪个纹样在苗族蜡染中象征祖先与生命起源？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "鸟纹", isCorrect: false },
+                    { id: "B", text: "蝴蝶纹", isCorrect: true },
+                    { id: "C", text: "鱼纹", isCorrect: false },
+                    { id: "D", text: "龙纹", isCorrect: false }
+                ],
+                explanation: "蝴蝶纹在苗族文化中象征祖先与生命起源。根据苗族古歌传说，蝴蝶妈妈生下了人类的祖先，因此蝴蝶纹是苗族蜡染中最具代表性的纹样之一。",
+                difficulty: "中等"
+            },
+            {
+                id: 4,
+                question: "绘制蜡染图案的工具通常是什么材质制成的？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "铁制", isCorrect: false },
+                    { id: "B", text: "铜制", isCorrect: true },
+                    { id: "C", text: "竹制", isCorrect: false },
+                    { id: "D", text: "银制", isCorrect: false }
+                ],
+                explanation: "绘制蜡染图案的工具通常是铜制的蜡刀。铜的导热性好，能保持蜡液的温度，使蜡液顺畅地绘制在布料上，形成精细的图案。",
+                difficulty: "简单"
+            },
+            {
+                id: 5,
+                question: "蜡染完成后，去除布料上蜂蜡的方法是什么？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "刮除", isCorrect: false },
+                    { id: "B", text: "冷水冲洗", isCorrect: false },
+                    { id: "C", text: "煮沸", isCorrect: true },
+                    { id: "D", text: "化学溶解", isCorrect: false }
+                ],
+                explanation: "蜡染完成后，通过煮沸布料来去除蜂蜡。将染好色的布料放入沸水中，蜂蜡会熔化并浮在水面，从而露出白色的图案，与蓝色底色形成对比。",
+                difficulty: "简单"
+            },
+            {
+                id: 6,
+                question: "苗族蜡染的主要颜色蓝色来源于哪种植物？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "蓝草", isCorrect: true },
+                    { id: "B", text: "茜草", isCorrect: false },
+                    { id: "C", text: "紫草", isCorrect: false },
+                    { id: "D", text: "红花", isCorrect: false }
+                ],
+                explanation: "苗族蜡染的蓝色染料来源于蓝草（又称蓼蓝）。将蓝草叶子浸泡发酵后制成蓝靛泥，再兑水制成染缸进行染色。",
+                difficulty: "中等"
+            },
+            {
+                id: 7,
+                question: "以下哪种纹样是苗族蜡染最具代表性的纹样？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "蝴蝶纹", isCorrect: true },
+                    { id: "B", text: "鸟纹", isCorrect: false },
+                    { id: "C", text: "几何纹", isCorrect: false },
+                    { id: "D", text: "龙纹", isCorrect: false }
+                ],
+                explanation: "蝴蝶纹是苗族蜡染最具代表性的纹样，象征着祖先与生命起源，是苗族文化的核心图腾之一。",
+                difficulty: "中等"
+            },
+            {
+                id: 8,
+                question: "以下哪项是蜡染工艺的正确步骤顺序？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "设计图案 → 绘制蜡纹 → 染色 → 去蜡", isCorrect: true },
+                    { id: "B", text: "染色 → 绘制蜡纹 → 去蜡 → 设计图案", isCorrect: false },
+                    { id: "C", text: "绘制蜡纹 → 染色 → 设计图案 → 去蜡", isCorrect: false },
+                    { id: "D", text: "设计图案 → 染色 → 绘制蜡纹 → 去蜡", isCorrect: false }
+                ],
+                explanation: "蜡染的正确工艺顺序是：1. 设计图案 2. 用蜡刀蘸取熔化的蜂蜡绘制图案 3. 将布料放入染缸染色 4. 煮沸布料去除蜂蜡，显露出白色图案。",
+                difficulty: "中等"
+            },
+            {
+                id: 9,
+                question: "苗族蜡染被列入哪一级非物质文化遗产名录？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "世界级", isCorrect: false },
+                    { id: "B", text: "国家级", isCorrect: true },
+                    { id: "C", text: "省级", isCorrect: false },
+                    { id: "D", text: "市级", isCorrect: false }
+                ],
+                explanation: "苗族蜡染技艺于2006年被列入第一批国家级非物质文化遗产名录，是中国传统手工技艺的重要代表。",
+                difficulty: "简单"
+            },
+            {
+                id: 10,
+                question: "以下关于苗族蜡染的说法哪项是正确的？",
+                type: "单选题",
+                options: [
+                    { id: "A", text: "使用天然植物染料", isCorrect: true },
+                    { id: "B", text: "使用化学染料", isCorrect: false },
+                    { id: "C", text: "图案不具有防染功能", isCorrect: false },
+                    { id: "D", text: "每件作品都是完全相同的", isCorrect: false }
+                ],
+                explanation: "传统苗族蜡染使用天然植物染料（蓝靛），通过蜡的防染功能形成图案。由于手工绘制，每件作品都有细微差异，是独一无二的。",
+                difficulty: "中等"
+            }
+        ];
+
+        // 游戏状态
+        const gameState = {
+            currentQuestionIndex: 0,
+            userAnswers: Array(quizData.length).fill(null),
+            score: 0,
+            startTime: null,
+            timerInterval: null,
+            timeElapsed: 0,
+            isQuizCompleted: false
+        };
+
+        // DOM元素
+        const elements = {
+            questionsContainer: document.getElementById('questionsContainer'),
+            currentQuestionNum: document.getElementById('currentQuestionNum'),
+            totalQuestions: document.getElementById('totalQuestions'),
+            currentScore: document.getElementById('currentScore'),
+            quizTimer: document.getElementById('quizTimer'),
+            correctCount: document.getElementById('correctCount'),
+            incorrectCount: document.getElementById('incorrectCount'),
+            remainingCount: document.getElementById('remainingCount'),
+            progressPercent: document.getElementById('progressPercent'),
+            progressFill: document.getElementById('progressFill'),
+            scorePercent: document.getElementById('scorePercent'),
+            scoreMessage: document.getElementById('scoreMessage'),
+            prevQuestionBtn: document.getElementById('prevQuestionBtn'),
+            nextQuestionBtn: document.getElementById('nextQuestionBtn'),
+            submitQuizBtn: document.getElementById('submitQuizBtn'),
+            resultModal: document.getElementById('resultModal'),
+            finalScore: document.getElementById('finalScore'),
+            resultMessage: document.getElementById('resultMessage'),
+            restartQuizBtn: document.getElementById('restartQuizBtn'),
+            circleProgress: document.querySelector('.circle-progress')
+        };
+
+        // 初始化函数
+        function init() {
+            // 设置问题总数
+            elements.totalQuestions.textContent = quizData.length;
+            
+            // 初始化问题显示
+            renderQuestion(gameState.currentQuestionIndex);
+            
+            // 绑定事件监听器
+            bindEventListeners();
+            
+            // 开始计时
+            startTimer();
+            
+            // 更新侧边栏
+            updateSidebar();
+        }
+
+        // 渲染问题
+        function renderQuestion(index) {
+            const question = quizData[index];
+            elements.currentQuestionNum.textContent = index + 1;
+            
+            // 创建问题卡片
+            let questionHTML = `
+                <div class="question-card ${gameState.userAnswers[index] !== null ? 'completed' : 'active'}" id="question-${index}">
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-text">${question.question}</div>
+                        <span class="question-type">${question.type}</span>
+                    </div>
+            `;
+            
+            // 渲染选项（全部为单选题）
+            questionHTML += `<div class="options-container" id="optionsContainer">`;
+            question.options.forEach(option => {
+                const isSelected = gameState.userAnswers[index] === option.id;
+                const isCorrect = option.isCorrect;
+                const isIncorrect = gameState.userAnswers[index] === option.id && !option.isCorrect;
+                
+                let optionClass = "option-item";
+                if (isSelected) optionClass += " selected";
+                if (gameState.userAnswers[index] !== null && isCorrect) optionClass += " correct";
+                if (isIncorrect) optionClass += " incorrect";
+                
+                questionHTML += `
+                    <div class="${optionClass}" data-option="${option.id}">
+                        <div class="option-letter">${option.id}</div>
+                        <div class="option-text">${option.text}</div>
+                    </div>
+                `;
+            });
+            questionHTML += `</div>`;
+            
+            // 添加反馈区域（如果已回答）
+            if (gameState.userAnswers[index] !== null) {
+                const isCorrect = checkAnswer(index, gameState.userAnswers[index]);
+                questionHTML += `
+                    <div class="feedback-container show">
+                        <div class="feedback-header ${isCorrect ? 'correct' : 'incorrect'}">
+                            <i class="fas ${isCorrect ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                            <div class="feedback-title ${isCorrect ? 'correct' : 'incorrect'}">
+                                ${isCorrect ? '回答正确！' : '回答错误！'}
+                            </div>
+                        </div>
+                        <div class="feedback-text">
+                            ${question.explanation}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            questionHTML += `</div>`;
+            
+            // 更新问题容器
+            elements.questionsContainer.innerHTML = questionHTML;
+            
+            // 绑定选项点击事件
+            bindOptionEvents(index);
+            
+            // 更新导航按钮状态
+            updateNavigationButtons();
+        }
+
+        // 绑定选项点击事件
+        function bindOptionEvents(questionIndex) {
+            const optionElements = document.querySelectorAll('#optionsContainer > div');
+            
+            optionElements.forEach(optionElement => {
+                optionElement.addEventListener('click', function() {
+                    // 如果已回答，不能再选择
+                    if (gameState.userAnswers[questionIndex] !== null) return;
+                    
+                    const optionId = this.getAttribute('data-option');
+                    
+                    // 单选题，直接记录答案
+                    gameState.userAnswers[questionIndex] = optionId;
+                    
+                    // 重新渲染问题以更新选择状态
+                    renderQuestion(questionIndex);
+                    
+                    // 自动显示反馈
+                    setTimeout(() => {
+                        showFeedback(questionIndex);
+                    }, 300);
+                    
+                    // 自动跳转到下一题（如果不是最后一题）
+                    if (questionIndex < quizData.length - 1) {
+                        setTimeout(() => {
+                            gameState.currentQuestionIndex = questionIndex + 1;
+                            renderQuestion(gameState.currentQuestionIndex);
+                        }, 2000);
+                    }
+                });
+            });
+        }
+
+        // 显示反馈
+        function showFeedback(questionIndex) {
+            // 检查答案
+            const isCorrect = checkAnswer(questionIndex, gameState.userAnswers[questionIndex]);
+            
+            // 更新分数
+            if (isCorrect) {
+                gameState.score += 10;
+                elements.currentScore.textContent = gameState.score;
+                elements.currentScore.classList.add('celebrate');
+                setTimeout(() => {
+                    elements.currentScore.classList.remove('celebrate');
+                }, 500);
+            }
+            
+            // 更新侧边栏
+            updateSidebar();
+        }
+
+        // 检查答案是否正确
+        function checkAnswer(questionIndex, userAnswer) {
+            const question = quizData[questionIndex];
+            const correctAnswer = question.options.find(option => option.isCorrect).id;
+            
+            return userAnswer === correctAnswer;
+        }
+
+        // 更新导航按钮状态
+        function updateNavigationButtons() {
+            // 上一题按钮
+            elements.prevQuestionBtn.disabled = gameState.currentQuestionIndex === 0;
+            
+            // 下一题按钮
+            elements.nextQuestionBtn.disabled = gameState.currentQuestionIndex === quizData.length - 1;
+            
+            // 提交按钮
+            const allAnswered = gameState.userAnswers.every(answer => answer !== null);
+            elements.submitQuizBtn.disabled = !allAnswered;
+        }
+
+        // 绑定事件监听器
+        function bindEventListeners() {
+            // 上一题按钮
+            elements.prevQuestionBtn.addEventListener('click', () => {
+                if (gameState.currentQuestionIndex > 0) {
+                    gameState.currentQuestionIndex--;
+                    renderQuestion(gameState.currentQuestionIndex);
+                }
+            });
+            
+            // 下一题按钮
+            elements.nextQuestionBtn.addEventListener('click', () => {
+                if (gameState.currentQuestionIndex < quizData.length - 1) {
+                    gameState.currentQuestionIndex++;
+                    renderQuestion(gameState.currentQuestionIndex);
+                }
+            });
+            
+            // 提交答案按钮
+            elements.submitQuizBtn.addEventListener('click', submitQuiz);
+            
+            // 重新挑战按钮
+            elements.restartQuizBtn.addEventListener('click', restartQuiz);
+        }
+
+        // 提交测验
+        function submitQuiz() {
+            // 停止计时
+            stopTimer();
+            
+            // 标记测验完成
+            gameState.isQuizCompleted = true;
+            
+            // 计算最终分数
+            let finalScore = 0;
+            for (let i = 0; i < quizData.length; i++) {
+                if (gameState.userAnswers[i] !== null && checkAnswer(i, gameState.userAnswers[i])) {
+                    finalScore += 10;
+                }
+            }
+            
+            // 更新最终分数显示
+            elements.finalScore.textContent = `${finalScore}分`;
+            
+            // 根据分数设置结果消息
+            let resultMessage = "";
+            if (finalScore >= 90) {
+                resultMessage = "太棒了！你是苗族蜡染知识大师！";
+            } else if (finalScore >= 70) {
+                resultMessage = "不错！你对苗族蜡染有深入的了解。";
+            } else if (finalScore >= 50) {
+                resultMessage = "还可以，但还有提升空间哦！";
+            } else {
+                resultMessage = "需要多加学习苗族蜡染知识哦！";
+            }
+            
+            elements.resultMessage.textContent = resultMessage;
+            
+            // 显示结果弹窗
+            elements.resultModal.classList.add('show');
+        }
+
+        // 重新开始测验
+        function restartQuiz() {
+            // 隐藏结果弹窗
+            elements.resultModal.classList.remove('show');
+            
+            // 重置游戏状态
+            gameState.currentQuestionIndex = 0;
+            gameState.userAnswers = Array(quizData.length).fill(null);
+            gameState.score = 0;
+            gameState.timeElapsed = 0;
+            gameState.isQuizCompleted = false;
+            
+            // 重置显示
+            elements.currentScore.textContent = "0";
+            elements.quizTimer.textContent = "00:00";
+            
+            // 重新渲染问题
+            renderQuestion(gameState.currentQuestionIndex);
+            
+            // 更新侧边栏
+            updateSidebar();
+            
+            // 重新开始计时
+            startTimer();
+        }
+
+        // 开始计时
+        function startTimer() {
+            gameState.startTime = Date.now();
+            
+            gameState.timerInterval = setInterval(() => {
+                gameState.timeElapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+                
+                const minutes = Math.floor(gameState.timeElapsed / 60);
+                const seconds = gameState.timeElapsed % 60;
+                
+                elements.quizTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // 停止计时
+        function stopTimer() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+                gameState.timerInterval = null;
+            }
+        }
+
+        // 更新侧边栏
+        function updateSidebar() {
+            // 计算答对和答错数量
+            let correctCount = 0;
+            let incorrectCount = 0;
+            
+            for (let i = 0; i < quizData.length; i++) {
+                if (gameState.userAnswers[i] !== null) {
+                    if (checkAnswer(i, gameState.userAnswers[i])) {
+                        correctCount++;
+                    } else {
+                        incorrectCount++;
+                    }
+                }
+            }
+            
+            // 更新统计
+            elements.correctCount.textContent = correctCount;
+            elements.incorrectCount.textContent = incorrectCount;
+            elements.remainingCount.textContent = quizData.length - (correctCount + incorrectCount);
+            
+            // 更新进度条
+            const answeredCount = correctCount + incorrectCount;
+            const progressPercent = Math.round((answeredCount / quizData.length) * 100);
+            elements.progressPercent.textContent = `${progressPercent}%`;
+            elements.progressFill.style.width = `${progressPercent}%`;
+            
+            // 更新正确率
+            const scorePercent = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+            elements.scorePercent.textContent = `${scorePercent}%`;
+            
+            // 更新圆形进度条
+            const circumference = 2 * Math.PI * 70;
+            const offset = circumference - (scorePercent / 100) * circumference;
+            if (elements.circleProgress) {
+                elements.circleProgress.style.strokeDashoffset = offset;
+            }
+            
+            // 更新成绩消息
+            let message = "";
+            if (answeredCount === 0) {
+                message = "开始挑战吧！";
+            } else if (scorePercent >= 80) {
+                message = "优秀！继续加油！";
+            } else if (scorePercent >= 60) {
+                message = "不错！继续努力！";
+            } else {
+                message = "再加把劲！";
+            }
+            
+            elements.scoreMessage.textContent = message;
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>
+        
+
+    </script>
+</body>
+</html>
